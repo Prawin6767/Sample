@@ -1,39 +1,41 @@
+from collections import deque
+
 N, T = map(int, input().split())
 E = list(map(int, input().split()))
 J = list(map(int, input().split()))
 
-# dp[i] = minimum hours needed to reach city i
-# with a given amount of energy is not practical directly,
-# so we track the maximum energy obtainable for each number of hours.
+# dist[city][energy] = minimum hours needed
+# Energy is capped at T because anything above T is already enough.
+dist = [[-1] * (T + 1) for _ in range(N)]
 
-# Since E is non-decreasing, once we reach a city, collecting there
-# is at least as efficient as collecting in previous cities.
+# Start at city 0 with 0 energy
+dist[0][0] = 0
 
-energy = 0
-hours = 0
+q = deque()
+q.append((0, 0))
 
-for i in range(N):
-    if i > 0:
-        # Spend J[i-1] energy to enter this city
-        energy -= J[i - 1]
-        hours += 1
+while q:
+    city, energy = q.popleft()
+    hours = dist[city][energy]
 
-    # If this is the last city, collect enough energy to reach T
-    if i == N - 1:
-        if energy >= T:
-            print(hours)
-            break
-
-        needed = T - energy
-        collect = (needed + E[i] - 1) // E[i]
-        hours += collect
-        energy += collect * E[i]
-
+    # If we already have enough energy
+    if energy >= T:
         print(hours)
         break
 
-    # Collect enough energy to move to the next city
-    if energy < J[i]:
-        collect = (J[i] - energy + E[i] - 1) // E[i]
+    # Option 1: Collect energy
+    new_energy = min(T, energy + E[city])
+
+    if dist[city][new_energy] == -1:
+        dist[city][new_energy] = hours + 1
+        q.append((city, new_energy))
+
+    # Option 2: Move to next city
+    if city < N - 1 and energy >= J[city]:
+        new_energy = energy - J[city]
+
+        if dist[city + 1][new_energy] == -1:
+            dist[city + 1][new_energy] = hours + 1
+            q.append((city + 1, new_energy))        collect = (J[i] - energy + E[i] - 1) // E[i]
         hours += collect
         energy += collect * E[i]
