@@ -1,0 +1,74 @@
+Problem Statement
+
+You want to defeat your enemy one last time. Your enemy is much stronger this time, and it will require exactly T units of energy to defeat him.
+
+Initially, you do not have any energy. There are exactly N cities from where you can collect the energy. Initially, you will enter the first city. Each city will give you some energy. The energy gains from the cities are in non-decreasing order.
+
+Every hour you can do one of the following things:
+
+If you are in some city u, you can collect E[u] units of energy.
+If you are in some city u and have at least J[u] units of energy, you can spend J[u] units of energy and jump to the city u + 1.
+Your task is to find out the minimum number of hours required to defeat your enemy.
+
+Input Format
+
+The input consists of three lines:
+
+The first line contains two space-separated integers, N and T, denoting the number of cities and the energy required to defeat the enemy respectively.
+The second line contains N space-separated integers denoting the elements of array E.
+The third line contains N-1 space-separated integers denoting the elements of the array J.
+The input will be read from the STDIN by the candidate.
+
+Output Format
+
+Print the minimum number of hours required to defeat your enemy.
+
+The output will be matched to the candidate's output printed on the STDOUT.
+
+Constraints
+
+2 ≤ N ≤ 2 * 10^3
+1 ≤ T ≤ 10^3
+1 ≤ E[i] ≤ 10^3
+1 ≤ J[i] ≤ 10^3
+Example
+
+Input:
+
+2 13
+2 7
+5
+Output:
+
+6
+Explanation:
+
+In the first hour, we are in city 1, and we collected 2 units of energy. Now we have 2 units of energy.
+
+In the second hour, we are on city 1 and collected 2 units of energy. Now we have 4 units of energy.
+
+In the third hour, we are in city 1, and we collected 2 units of energy. Now we have 6 units of energy.
+
+In the fourth hour, we are in city 1 and move to city 2 after earning 2 units of energy. Now we have 1 unit of energy after moving to the next city burning 5 units of energy.
+
+In the fifth hour, we are in city 2, and we collected 7 units of energy. Now we have 8 units of energy.
+
+In the sixth hour, we are in city 2, and we collected 7 units of energy. Now we have 15 units of energy.
+
+It will take a minimum of 6 hours to defeat the enemy.
+
+📄
+Sample Test Cases
+
+Input:
+2 13
+2 7
+5
+Expected Output:
+6
+Input:
+3 7
+5 5 6
+2 1
+Expected Output:
+2
