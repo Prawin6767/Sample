@@ -1,41 +1,63 @@
-from collections import deque
+import java.util.*;
 
-N, T = map(int, input().split())
-E = list(map(int, input().split()))
-J = list(map(int, input().split()))
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-# dist[city][energy] = minimum hours needed
-# Energy is capped at T because anything above T is already enough.
-dist = [[-1] * (T + 1) for _ in range(N)]
+        int N = sc.nextInt();
+        int T = sc.nextInt();
 
-# Start at city 0 with 0 energy
-dist[0][0] = 0
+        int[] E = new int[N];
+        for (int i = 0; i < N; i++) {
+            E[i] = sc.nextInt();
+        }
 
-q = deque()
-q.append((0, 0))
+        int[] J = new int[N - 1];
+        for (int i = 0; i < N - 1; i++) {
+            J[i] = sc.nextInt();
+        }
 
-while q:
-    city, energy = q.popleft()
-    hours = dist[city][energy]
+        long energy = 0;
+        long hours = 0;
+        long answer = Long.MAX_VALUE;
 
-    # If we already have enough energy
-    if energy >= T:
-        print(hours)
-        break
+        for (int i = 0; i < N; i++) {
 
-    # Option 1: Collect energy
-    new_energy = min(T, energy + E[city])
+            // Option 1: Stop at this city and collect until
+            // we have T energy.
+            long additional;
 
-    if dist[city][new_energy] == -1:
-        dist[city][new_energy] = hours + 1
-        q.append((city, new_energy))
+            if (energy >= T) {
+                additional = 0;
+            } else {
+                long need = T - energy;
+                additional = (need + E[i] - 1) / E[i];
+            }
 
-    # Option 2: Move to next city
-    if city < N - 1 and energy >= J[city]:
-        new_energy = energy - J[city]
+            answer = Math.min(answer, hours + additional);
 
-        if dist[city + 1][new_energy] == -1:
-            dist[city + 1][new_energy] = hours + 1
-            q.append((city + 1, new_energy))        collect = (J[i] - energy + E[i] - 1) // E[i]
-        hours += collect
-        energy += collect * E[i]
+            // Cannot move after the last city
+            if (i == N - 1) {
+                break;
+            }
+
+            // To move to the next city, collect the minimum
+            // energy needed to pay the jump cost.
+            if (energy < J[i]) {
+                long need = J[i] - energy;
+                long collect = (need + E[i] - 1) / E[i];
+
+                energy += collect * E[i];
+                hours += collect;
+            }
+
+            // Jump to the next city
+            energy -= J[i];
+            hours++;
+        }
+
+        System.out.println(answer);
+
+        sc.close();
+    }
+}
